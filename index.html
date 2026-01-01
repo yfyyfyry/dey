@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Deylin ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: white;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    .heart {
+      font-size: 90px;
+      cursor: pointer;
+      animation: beat 1s infinite;
+      user-select: none;
+    }
+
+    @keyframes beat {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+      100% { transform: scale(1); }
+    }
+
+    .word {
+      position: absolute;
+      top: 60%;
+      font-size: 20px;
+      animation: up 2.5s ease-out forwards;
+    }
+
+    @keyframes up {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(-120px); }
+    }
+
+    .mensaje-final {
+      position: absolute;
+      top: 10%;
+      max-width: 90%;
+      text-align: center;
+      font-size: 18px;
+      line-height: 1.5;
+      animation: aparecer 2s ease;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2 id="titulo">Presiona el corazón ❤️</h2>
+
+  <div class="heart" id="heart">❤️</div>
+
+  <audio id="music">
+    <source src="lover.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const heart = document.getElementById("heart");
+    const music = document.getElementById("music");
+    const titulo = document.getElementById("titulo");
+
+    const frases = [
+      "Te amo Deylin ❤️",
+      "Te amo muchooo 💕",
+      "Te adoro 🥺",
+      "Siempre estaré para ti 💗",
+      "Te amé, te amo y te amaré 😌",
+      "Mi niña hermosa 💖"
+    ];
+
+    let clicks = 0;
+    let mensajeMostrado = false;
+
+    heart.addEventListener("click", () => {
+      music.play();
+      clicks++;
+
+      if (clicks === 10 && !mensajeMostrado) {
+        mensajeMostrado = true;
+
+        heart.style.display = "none";
+        titulo.style.display = "none";
+
+        const mensaje = document.createElement("div");
+        mensaje.className = "mensaje-final";
+        mensaje.innerHTML = `
+          💗 <b>Deylin</b> 💗<br><br>
+          Quiero decirte cuánto te amo…<br><br>
+          Te amo un chingooo, pero un chingooo 🥺💗<br>
+          Yo quiero todo contigo, no te quiero para un rato,
+          te quiero para toda la vida.<br><br>
+          Quiero pasar mi vida contigo y en el futuro
+          formar una familia contigo.<br><br>
+          Te adoro, te admiro y eres la mejor persona 💕<br>
+          Esto no es un amor adolescente,
+          yo sí quiero algo serio contigo.<br><br>
+          💗 <b>TE AMÉ AYER, TE AMO HOY<br>
+          Y TE AMARÉ MAÑANA Y PARA SIEMPRE</b> 💗<br><br>
+          Besos 💗💗💗
+        `;
+        document.body.appendChild(mensaje);
+        return;
+      }
+
+      if (!mensajeMostrado) {
+        const palabra = document.createElement("div");
+        palabra.className = "word";
+        palabra.style.left = Math.random() * 80 + "%";
+        palabra.innerText = frases[Math.floor(Math.random() * frases.length)];
+        document.body.appendChild(palabra);
+
+        setTimeout(() => palabra.remove(), 2500);
+      }
+    });
+  </script>
+
+</body>
+</html>
